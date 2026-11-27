@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-CA">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hobwick | Privacy Policy</title>
+  <title>Hobwick Privacy Policy</title>
   <meta name="description" content="What Hobwick keeps on your phone, what leaves it, and why.">
+
   <style>
     :root { --bg:#f7f5f0; --card:#fff; --text:#2b2a27; --muted:#6b675f; --line:#e4e0d6; --accent:#2f6b4f; }
     @media (prefers-color-scheme: dark) {
@@ -16,138 +17,209 @@
     @media (min-width:700px) { main { padding:44px 48px; } }
     h1 { font-size:1.9rem; margin:0 0 4px; }
     h2 { font-size:1.15rem; margin:32px 0 8px; }
+    h3 { font-size:1rem; margin:18px 0 4px; }
     p, li { color:var(--text); }
     .meta { color:var(--muted); font-size:.9rem; margin:0 0 24px; }
     .short { background:var(--bg); border:1px solid var(--line); border-radius:14px; padding:4px 20px; }
+    .rows ul { margin-top:0; }
     a { color:var(--accent); }
-    .back { font-size:.9rem; font-weight:600; text-decoration:none; display:inline-block; margin-bottom:18px; }
-    .table-wrap { overflow-x:auto; }
-    table { width:100%; border-collapse:collapse; font-size:.92rem; min-width:560px; }
-    th, td { text-align:left; vertical-align:top; padding:10px 8px; border-bottom:1px solid var(--line); }
-    th { color:var(--muted); font-weight:600; }
-    footer { color:var(--muted); font-size:.85rem; margin-top:36px; border-top:1px solid var(--line); padding-top:16px; }
+    .nav { display:flex; justify-content:space-between; margin:0 0 18px; font-size:.9rem; font-weight:600; }
+    .nav a { text-decoration:none; }
   </style>
 </head>
 <body>
 <main>
-  <a class="back" href="./">&larr; Hobwick</a>
+  <p class="nav"><a class="back" href="./">&larr; Hobwick</a><a class="lang" href="privacy-fr.html" lang="fr">Français</a></p>
   <h1>Hobwick Privacy Policy</h1>
-  <p class="meta">Last updated: November 3, 2026 &bull; Developer: Adrian Chapman, Canada</p>
+  <p class="meta">In effect since: November 30, 2026 &bull; Last updated: November 30, 2026 &bull; Developer: Adrian Chapman, Ontario, Canada</p>
 
-  <p>Hobwick helps you record what you own, room by room, for insurance. This policy explains what leaves your
-  phone, why, and what you can do about it. Hobwick is made by one Canadian developer, and this page is written in
-  plain language on purpose.</p>
-
-  <h2>The short version</h2>
+  <h2>In short</h2>
   <div class="short">
-    <ul>
-      <li><strong>Your inventory is saved on your phone</strong>, not on our server: rooms, items, prices, notes,
-        photos and receipts.</li>
-      <li><strong>When you scan an item, its photos are sent to our server and to Google's Gemini AI</strong> to
-        identify it. We don't keep the photos after the answer comes back.</li>
-      <li><strong>We don't sell your data</strong>, show ads, or track you across other apps or websites.</li>
-      <li><strong>You can delete your account</strong> in the app, and that also wipes the inventory on your
-        phone.</li>
-    </ul>
-  </div>
-
-  <h2>What stays on your phone</h2>
-  <p>Everything you record: rooms and checklists, item names, brands, models, serial numbers, quantities, dates,
-  prices, notes, photos, receipt photos, warranty and return dates, and your policy contents limit. We can't see any
-  of it. If you lose your phone without a backup, we can't recover it, so please use <strong>Export
-  everything</strong> in Settings.</p>
-  <p>Photo locations (GPS) are removed before a photo is saved. If the location can't be removed, the photo isn't
-  saved.</p>
-  <p>The optional app lock uses your phone's own Face ID, Touch ID, fingerprint or passcode. We never see these.</p>
-  <p>Hobwick keeps inventory photos in its own storage. It does not scan, edit or delete your photo library.
-  You can choose photos with the system picker. Saving an additional copy to your photo library is optional and
-  off by default; location metadata is removed from saved copies.</p>
-
-  <h2>What leaves your phone, and why</h2>
-  <div class="table-wrap">
-  <table>
-    <thead><tr><th>What</th><th>Sent to</th><th>Why</th><th>How long it's kept</th></tr></thead>
-    <tbody>
-      <tr><td>Your email address and sign-in (or Apple / Google sign-in)</td><td>Google Firebase Authentication</td>
-        <td>To give you an account</td><td>Until you delete your account</td></tr>
-      <tr><td>Photos of an item you scan, and any name or notes you typed for that scan</td>
-        <td>Our server (Railway, in the United States), then Google's Gemini AI</td>
-        <td>To identify the item and suggest a brand, model and replacement cost</td>
-        <td>Not stored by our server. We use Google's paid Gemini API, under which Google doesn't use the content to
-        improve its products.</td></tr>
-      <tr><td>A book title or ISBN inferred during a book scan</td><td>Open Library</td>
-        <td>To look up book metadata</td><td>Handled under Open Library's own terms</td></tr>
-      <tr><td>Your account ID, technical request information, and the time of a scan</td><td>Our server logs</td>
-        <td>To fix problems and stop abuse</td><td>About 7 days</td></tr>
-      <tr><td>A scrambled device identifier and scan counts</td><td>Our server</td>
-        <td>To manage the free trial and prevent abuse</td>
-        <td>Until you delete your account. A scrambled trial record is kept so free trials can't be repeated.</td></tr>
-      <tr><td>Nothing (a download only)</td><td>&mdash;</td>
-        <td>Hobwick includes Health Canada's public recall list and may download updated copies of it from our
-        server. Matching happens on your phone; your items are never sent anywhere to check for recalls.</td>
-        <td>&mdash;</td></tr>
-      <tr><td>Anonymous usage counts, <strong>only if you turn them on</strong> (see below)</td><td>Our server</td>
-        <td>To learn whether the beta is useful</td><td>Up to 12 months</td></tr>
-    </tbody>
-  </table>
-  </div>
-  <p>Your complete inventory is not uploaded to our server. Scanning sends only the photos and item details you
-  choose for that scan. A label in a photo may include a serial number or other personal information: check what
-  you select before allowing AI scanning. You can add items manually without AI.</p>
-
-  <h2>Anonymous usage counts (beta, optional, off unless you turn them on)</h2>
-  <p>During the beta you can choose to share simple counts with us: how many rooms you've finished, items added,
-  reports and exports made, and days the app was opened. They're sent with a random ID that isn't linked to your
-  account or email, and they never include item names, photos, values or anything you typed. You can turn this off
-  in Settings at any time.</p>
-
-  <h2>Diagnostics and crash reports</h2>
-  <p>Hobwick keeps technical diagnostic logs on this phone, limited to about 1 MB of retained files. Records older
-  than 14 days are removed at startup. They exclude inventory details, photos, values and sign-in tokens. They
-  are not uploaded automatically and are excluded from inventory exports and cloud backups. You can preview, share or clear
-  them in Settings. They stay on this phone unless you choose to share them. Deleting your account clears them.</p>
-  <p>This iOS build uses Google Firebase Crashlytics to send crash reports and technical app and device information
-  to Google so we can fix crashes. We do not intentionally attach inventory records or photos to crash reports. If you turn on error reports in Settings, the names of errors inside the app are sent the same way, without item names, photos or values.
-  Crash reports are handled under Firebase's data-retention policies. This build does not use Firebase Analytics
-  or Firebase Performance. Optional beta usage counts are separate and remain off unless you enable them.</p>
-  <h2>Your own backups</h2>
-  <p>You can save inventory backups and reports in your own iCloud Drive, managed by Apple. Signing in to Hobwick
-  on another phone does not transfer the inventory automatically: restore a backup. Your inventory belongs to this
-  phone and stays here when you sign out; another account on this phone sees the same inventory. Deleting your
-  Hobwick account does not delete exported copies or backups in your own iCloud Drive.</p>
-
-  <h2>Notifications</h2>
-  <p>Reminders (smoke and CO alarm replacement, warranties, return windows) are scheduled on your phone. No server
-  is involved, and they only work if you allow notifications.</p>
-
-  <h2>Sharing</h2>
-  <p>We don't sell or rent your information. We use these service providers only to run the app: Google Firebase
-  (sign-in and crash reports), Railway (our server), Google Gemini (identifying items), Open Library (book metadata), and Apple (your optional iCloud Drive backups). When you share a report or export, it goes
-  where you choose (email, Files, Google Drive and so on); we never see it.</p>
-
-  <h2>Your choices and rights</h2>
   <ul>
-    <li><strong>Delete your account:</strong> in Hobwick, open Settings and choose <strong>Delete Account &amp;
-      Data</strong>. This deletes your sign-in, our records linked to your account ID, and the inventory, photos and
-      receipts on your phone. The app offers an export first.</li>
-    <li><strong>Access or correct:</strong> your inventory is on your phone, where you can view, edit, export or
-      delete it.</li>
-    <li>Under Canadian privacy law (PIPEDA, and Quebec's Law 25 where it applies) you can ask what personal
-      information we hold about you and ask us to correct or delete it. Email us at the address below.</li>
+    <li>Your inventory lives on your phone, not on my server.</li>
+    <li>A few things leave the phone: what is needed to run your account, an identifier for your phone, the photos you choose to scan with AI and, on iPhone, crash reports. On Android, Google's text reader sends Google technical usage data. Usage numbers leave only if you turn them on.</li>
+    <li>A scan goes through my server to Google's Gemini AI. The app asks before your first scan. My server does not keep the photo. Google keeps scan content for a limited time to watch for misuse.</li>
+    <li>I don't sell your information, show ads or track you across other apps.</li>
+    <li>You can delete your account and what the app stored. A few records outside your phone are kept for a while by me or by other companies. Section 8 says exactly which.</li>
+    <li>The main thing to be careful with: a backup or export is an ordinary file. Anyone you give it to can read your inventory.</li>
+  </ul>
+  </div>
+
+  <h2>1. Who is responsible</h2>
+  <p>Hobwick is made and run by me, Adrian Chapman, in Ontario, Canada. I am the developer and the person responsible for the protection of personal information. I am the only person who can see what my server holds. You can reach me at <a href="mailto:Hobwick.support@proton.me">Hobwick.support@proton.me</a>.</p>
+  <p>Information reaches me only through the app, as described below, and by email if you write to me. The app uses no cookies, does not track your location, and does not build a profile of you. It makes no automated decisions about you: an AI estimate is a suggestion for you to check. The most private settings are the default.</p>
+
+  <h2>2. What stays on your phone</h2>
+  <p>The app stores these on your phone. They are not sent to me:</p>
+  <ul>
+    <li>Your rooms, items, prices, serial numbers, notes and checklists.</li>
+    <li>Item photos and receipt photos. Hobwick removes the location from a photo before saving it.</li>
+    <li>Your insurer's name, the phone number you call to make a claim, policy number and policy limits, if you enter them.</li>
+    <li>Your claim lists, signatures and the reports you make.</li>
+    <li>App settings, and a small technical log (section 6).</li>
+  </ul>
+  <p>One exception, and only when you choose it: a photo you scan with AI is also sent out for that scan, as section 3 explains. The copy on your phone stays where it is.</p>
+  <p>Text on receipts and labels is read on the phone itself. On Android, the reading is done by Google's ML Kit. It works on the phone, and it sends Google technical usage data, such as the phone model, the app version and how fast it ran, with an installation ID. Your photos and the text stay on the phone. Product recalls are matched on the phone against a public list of Health Canada notices, which the app downloads through my server.</p>
+
+  <h2>3. What leaves your phone, and why</h2>
+  <p><strong>Signing in.</strong> Hobwick uses Google's Firebase Authentication. Continuing as a guest creates an account ID with no email attached. Signing in with Apple or Google also gives Firebase the email address that Apple or Google shares. Google records the internet address used to sign in. I use the account only to identify you to my server.</p>
+  <p><strong>AI scans (an AI looking at a photo to name the item).</strong> Only after you agree, a scan sends:</p>
+  <ul>
+    <li>the photos you chose for that scan (up to four), with their location removed;</li>
+    <li>your currency.</li>
+  </ul>
+  <p>It does not send your prices, room names, insurer details or the rest of your inventory. The AI reads whatever is visible in the photo, including labels and serial numbers, so that it can fill in brand, model and serial number.</p>
+  <p>The scan goes through my server to Google's Gemini AI. My server holds the photo only while the scan is being answered and does not save it. Google, under its terms for the paid service I use:</p>
+  <ul>
+    <li>does not use scan content to train or improve its models;</li>
+    <li>keeps scan content for a limited time, currently up to 55 days, to detect misuse of its service. Content that is flagged can be seen by authorised Google staff;</li>
+    <li>may process it in any country where it operates.</li>
+  </ul>
+  <p>If I have web search turned on for scans, Gemini may search the web about the item, and Google then stores that scan's content for 30 days.</p>
+  <p>Adding items by hand uses no AI and sends nothing.</p>
+  <p><strong>Whole-room scans on newer iPhones.</strong> On an iPhone with Apple Intelligence, a whole-room scan is first tried on the phone. If that finds nothing, the photo is sent to my server like any other scan.</p>
+  <p><strong>Scan allowance and misuse prevention.</strong> Your phone's identifier is sent with each scan, each time the app opens (to check your scan allowance) and when you delete your account. My server stores only a scrambled form of it, which can't be turned back into the identifier, with a count of your free scans and the dates it was first and last used. It also keeps any record of misuse linked to your account ID. The scrambled code still stands for your phone, so it is not anonymous, but it is not linked to your name, email or inventory.</p>
+  <p><strong>Server records.</strong> My server writes short technical records of requests: the time, your account ID, the kind of request, the internet address it came from, and errors. They don't include your phone's identifier, your photos, or what a scan found. My hosting company keeps its own record of each request too, with the internet address and the type of app. These records are removed automatically after 7 days, the period set by my hosting plan.</p>
+  <p><strong>Crash reports (iPhone app).</strong> If the app crashes, a report goes to Google's Firebase Crashlytics so I can fix the problem. It contains technical details about the app and the phone, and an ID for that installation. It is not meant to contain your inventory or photos.</p>
+  <p><strong>Usage numbers and error names, only if you turn them on.</strong> In Settings you can choose to share counts, such as how many rooms you have finished, and the names of errors, such as &quot;backup failed&quot;, with the names of the app steps around them. Counts are stored on my server under a random ID that is not linked to your account, with the app version and the dates of the first and latest report. They never include item names, photos or values. When you turn the switch off, the app asks my server to delete your counts. If the phone is offline, it keeps asking each time the app opens until the server confirms. Deleting your account also deletes them. Error names already sent to Google stay with Google until its retention period ends.</p>
+  <p><strong>Book look-ups.</strong> To identify a book, my server may send its title or ISBN to Open Library. Nothing about you is sent.</p>
+
+  <h2>4. Backups and exports</h2>
+  <ul>
+    <li>On iPhone, if you turn it on, Hobwick backs up your inventory to your own iCloud Drive, about once a day when something has changed. The app asks you once, before the first backup. Apple stores it under your Apple account. I cannot see it.</li>
+    <li>Separately, if your iPhone's own iCloud Backup is on, the phone includes Hobwick's data in that backup, as it does for other apps. You control that in the iPhone's Settings, not in Hobwick.</li>
+    <li>&quot;Export Everything&quot; makes a file that you save wherever you choose.</li>
+    <li>Backups and exports are ordinary files. They contain your whole inventory, including photos, receipts and your policy number if you saved one. Anyone you give the file to can read it.</li>
   </ul>
 
-  <h2>Children</h2>
-  <p>Hobwick isn't meant for children under 13, and we don't knowingly collect their information.</p>
+  <h2>5. What I do not do</h2>
+  <ul>
+    <li>I do not sell or rent your information.</li>
+    <li>I do not show ads or use advertising trackers.</li>
+    <li>I do not use your photos or inventory to train AI.</li>
+    <li>I do not go through your photo library. Hobwick sees only the photos you pick, and adds a copy of a scan photo to it only if you turn that on.</li>
+  </ul>
 
-  <h2>Changes</h2>
-  <p>If we change what leaves your phone, we'll update this page and tell you in the app before it happens.</p>
+  <h2>6. The technical log on your phone</h2>
+  <p>Hobwick keeps a small log of what the app was doing, to help solve problems. It holds no inventory details, photos, values or sign-in information. Entries are deleted after 14 days. It is never sent anywhere unless you choose to share it from Settings.</p>
 
-  <h2>Contact</h2>
-  <p>Questions or requests: <a href="mailto:lootgoblin.support@gmail.com">lootgoblin.support@gmail.com</a>
-  (the developer's shared support address). Person responsible for privacy: Adrian Chapman.</p>
+  <h2>7. Other companies involved</h2>
+  <div class="rows">
+    <h3>Google (Firebase Authentication)</h3>
+    <ul>
+      <li>Does: sign-in.</li>
+      <li>Receives: account ID; email if you sign in with Apple or Google; the internet address used.</li>
+      <li>Keeps it: while your account exists. After deletion, Google removes it from its systems within 180 days.</li>
+    </ul>
+  </div>
+  <div class="rows">
+    <h3>Google (Gemini)</h3>
+    <ul>
+      <li>Does: AI scans.</li>
+      <li>Receives: the photos of each scan.</li>
+      <li>Keeps it: up to 55 days, to detect misuse. 30 days when web search is used.</li>
+    </ul>
+  </div>
+  <div class="rows">
+    <h3>Google (Firebase Crashlytics)</h3>
+    <ul>
+      <li>Does: crash reports, and error names if you turn them on (iPhone app).</li>
+      <li>Receives: technical crash details, error names if you turn them on, and an installation ID.</li>
+      <li>Keeps it: 90 days.</li>
+    </ul>
+  </div>
+  <div class="rows">
+    <h3>Google (ML Kit, Android app)</h3>
+    <ul>
+      <li>Does: reads the text on receipts and labels, on the phone.</li>
+      <li>Receives: technical usage data and an installation ID. Not your photos or the text.</li>
+      <li>Keeps it: Google does not publish a period.</li>
+    </ul>
+  </div>
+  <div class="rows">
+    <h3>Railway</h3>
+    <ul>
+      <li>Does: runs my server.</li>
+      <li>Receives: what passes through the server, and its request records, including internet addresses.</li>
+      <li>Keeps it: request records for 7 days.</li>
+    </ul>
+  </div>
+  <div class="rows">
+    <h3>Apple (iCloud Drive)</h3>
+    <ul>
+      <li>Does: your optional backup, on iPhone.</li>
+      <li>Receives: the backup, under your own Apple account.</li>
+      <li>Keeps it: until you delete it.</li>
+    </ul>
+  </div>
+  <div class="rows">
+    <h3>Open Library</h3>
+    <ul>
+      <li>Does: book look-ups.</li>
+      <li>Receives: a title or ISBN, from my server.</li>
+      <li>Keeps it: not personal information.</li>
+    </ul>
+  </div>
+  <p>The periods are the ones these companies publish at the time of writing. Their own terms govern, and they can change. I share with these companies only what the task needs, and I use services whose terms commit them to protecting your information to a standard at least equal to this policy. Some of them process information outside Quebec and outside Canada, including in the United States.</p>
 
-  <footer>Hobwick is an inventory tool. Its replacement-cost suggestions are estimates to help you prepare a claim,
-  not appraisals or insurance advice.</footer>
+  <h2>8. Keeping and deleting</h2>
+  <p>Deleting your account in Settings does different things to different information.</p>
+  <div class="rows">
+    <h3>Deleted by Hobwick straight away</h3>
+    <ul>
+      <li>What: the inventory, photos, receipts, settings and technical log on your phone. Your sign-in. My server's misuse records linked to your account ID. Your usage counts, if you shared them.</li>
+      <li>What happens: removed when you delete your account. If the phone is offline, the account isn't deleted until it can reach my server.</li>
+    </ul>
+  </div>
+  <div class="rows">
+    <h3>Kept by me, on purpose</h3>
+    <ul>
+      <li>What: the scrambled phone code, its count of free scans and the dates it was first and last used.</li>
+      <li>What happens: kept after deletion, so that deleting and starting again can't reset the free allowance. It is not linked to your name, email or inventory.</li>
+    </ul>
+  </div>
+  <div class="rows">
+    <h3>Held by other companies, on their schedule</h3>
+    <ul>
+      <li>What: scan content at Google. Your sign-in record at Google. Crash reports, and error names if you shared them. Request records at my hosting company.</li>
+      <li>What happens: deleting your account does not make these companies erase what they already hold. Each removes it after the period in section 7.</li>
+    </ul>
+  </div>
+  <div class="rows">
+    <h3>Kept by you</h3>
+    <ul>
+      <li>What: iCloud backups, exports, reports you shared, and photo copies in your photo library.</li>
+      <li>What happens: not touched. Delete them yourself if you want them gone.</li>
+    </ul>
+  </div>
+  <p>Removing the app deletes what it stored on the phone. On iPhone, the phone identifier, the date it was created and your sign-in can remain in the keychain.</p>
+
+  <h2>9. Your choices and rights</h2>
+  <ul>
+    <li><strong>See, change or export your inventory:</strong> it is on your phone, in the app.</li>
+    <li><strong>Delete your account and what the app stored:</strong> Settings, then Delete Account &amp; Data. Export first if you want to keep a copy (Reports, then Export Everything). Section 8 says what is removed and what is not.</li>
+    <li><strong>Delete only the inventory:</strong> Settings also lets you clear the inventory and keep your account.</li>
+    <li><strong>Say no to AI scanning:</strong> decline the prompt, or just don't scan. You can add everything by hand; you only lose the automatic naming and value suggestion. Stopping does not recall scans already sent.</li>
+    <li><strong>Say no to sharing your email:</strong> continue as a guest. A guest account can still do everything.</li>
+    <li><strong>Say no to usage numbers and error names:</strong> leave the switch off. Nothing else changes.</li>
+    <li><strong>Take your information with you:</strong> &quot;Export Everything&quot; gives you a spreadsheet of your items, your photos and receipts, and a backup file, in common formats.</li>
+    <li><strong>Ask me:</strong> under Canadian privacy law (PIPEDA, and, where it applies, Quebec's Act respecting the protection of personal information in the private sector, as amended by Law 25) you can ask what personal information I hold about you, and ask me to correct or delete it. Write to <a href="mailto:Hobwick.support@proton.me">Hobwick.support@proton.me</a>. I will answer within 30 days. For anything held by another company, I will tell you who holds it.</li>
+    <li><strong>Complaints:</strong> write to me at the same address and say it is a privacy complaint. I will reply within 30 days. If you are not satisfied, you can contact the Office of the Privacy Commissioner of Canada, or the Commission d'accès à l'information in Quebec.</li>
+  </ul>
+
+  <h2>10. Security</h2>
+  <p>Information sent to my server travels over encrypted connections. Your inventory is protected by your phone's own security, and you can add an app lock that asks for Face ID, your fingerprint or your passcode. No system is perfectly secure, and I can't promise that nothing will ever go wrong.</p>
+  <p>If an incident involving personal information I hold creates a risk of significant or serious harm to you, as federal and Quebec laws define it, I will notify you and report it to the Office of the Privacy Commissioner of Canada or the Commission d'accès à l'information du Québec, as those laws require.</p>
+  <p>Keeping a backup is your protection against a lost or broken phone.</p>
+
+  <h2>11. Children</h2>
+  <p>Hobwick is not directed to children, and nothing in it is unsuitable for them. If you are under 14, please use it with a parent or guardian. I do not knowingly collect personal information from children under 14 without the consent of a parent or guardian.</p>
+
+  <h2>12. Changes to this policy</h2>
+  <p>If I change this policy, I will update the date at the top. If a change affects how your information is used, the app will tell you before it takes effect. If I ever want to use your information for a new purpose, the app will ask you first.</p>
+
+  <h2>13. Contact</h2>
+  <p>Adrian Chapman, <a href="mailto:Hobwick.support@proton.me">Hobwick.support@proton.me</a></p>
 </main>
 </body>
 </html>
