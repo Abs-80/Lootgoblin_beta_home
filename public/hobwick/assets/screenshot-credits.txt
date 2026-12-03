@@ -1,0 +1,9 @@
+Hobwick website screenshots, taken 2026-12-03 on the iPhone 16 simulator (iPhone build 10, light mode).
+All items are made up for the screenshots; nothing here is anyone's real inventory.
+
+screenshot-home.png     Home: counts, tips, rooms.
+screenshot-capture.png  An item right after a real photo scan, with the app's suggestions.
+screenshot-reports.png  Reports: the total and the report list.
+
+The laptop photo inside screenshot-capture.png is "Laptop on a desk" by Aleksi Tappura, licence CC0 (no rights
+reserved, no credit required): https://commons.wikimedia.org/wiki/File:Laptop_on_a_desk_(Unsplash).jpg
