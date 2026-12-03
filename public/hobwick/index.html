@@ -23,6 +23,26 @@
     .beta { border-color:var(--amber); }
     a { color:var(--sage); }
     footer { color:var(--muted); font-size:.85rem; margin:32px 0 8px; display:flex; flex-wrap:wrap; gap:16px; }
+    .signup p { margin:0 0 14px; }
+    .signup fieldset { border:0; padding:0; margin:0 0 14px; display:flex; gap:10px; flex-wrap:wrap; }
+    .signup legend { font-weight:700; margin-bottom:6px; padding:0; }
+    .choice { position:relative; }
+    .choice input { position:absolute; opacity:0; width:100%; height:100%; margin:0; cursor:pointer; }
+    .choice span { display:inline-block; padding:10px 20px; border:1.5px solid var(--line); border-radius:999px; font-weight:700; }
+    .choice input:checked + span { border-color:var(--navy); background:var(--navy); color:var(--bg); }
+    .choice input:focus-visible + span { outline:3px solid var(--amber); outline-offset:2px; }
+    .signup label.field { display:block; font-weight:700; margin-bottom:6px; }
+    .signup .hint { display:block; font-weight:400; color:var(--muted); font-size:.9rem; }
+    .signup input[type=email] { width:100%; padding:12px 14px; font:inherit; color:var(--text); background:var(--bg); border:1.5px solid var(--line); border-radius:12px; }
+    .signup input[type=email]:focus-visible { outline:3px solid var(--amber); outline-offset:1px; }
+    .signup button { margin-top:14px; width:100%; padding:13px 18px; font:inherit; font-weight:800; color:var(--bg); background:var(--navy); border:0; border-radius:999px; cursor:pointer; }
+    .signup button[disabled] { opacity:.6; cursor:default; }
+    .signup .fine { font-size:.85rem; color:var(--muted); margin:12px 0 0; }
+    .signup .msg { font-weight:700; margin:0; }
+    .signup .problem { color:#b3261e; font-weight:700; margin:10px 0 0; }
+    @media (prefers-color-scheme: dark) { .signup .problem { color:#f2b8b5; } }
+    /* A box only automated form-fillers see. People never do, so anything typed in it marks the sender as a bot. */
+    .hp { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
   </style>
 </head>
 <body>
@@ -31,6 +51,32 @@
     <p class="name">Hobwick</p>
     <p class="tag">Record what you own, room by room, so an insurance claim is easier if the worst happens.</p>
   </header>
+
+  <section class="card beta signup" id="beta">
+    <h2>Join the beta</h2>
+    <div id="beta-ask">
+      <p>Hobwick is in beta on iPhone and Android. Testing is free, and scans are unlimited during the beta.
+      Leave your email and I'll send you an invitation.</p>
+      <form id="beta-form" novalidate>
+        <fieldset>
+          <legend>Your phone</legend>
+          <label class="choice"><input type="radio" name="platform" value="Android" checked><span>Android</span></label>
+          <label class="choice"><input type="radio" name="platform" value="iOS"><span>iPhone</span></label>
+        </fieldset>
+        <label class="field" for="beta-email"><span id="beta-email-label">The email of the Google account on your phone</span>
+          <span class="hint" id="beta-email-hint">Google Play only shows the test to the account you give here.</span></label>
+        <input id="beta-email" type="email" name="email" autocomplete="email" inputmode="email" placeholder="name@example.com" required>
+        <div class="hp" aria-hidden="true"><label>Full name <input type="text" name="user_full_name" tabindex="-1" autocomplete="off"></label></div>
+        <button type="submit" id="beta-send">Request an invitation</button>
+        <p class="problem" id="beta-problem" role="alert" hidden></p>
+        <p class="fine">Your email and phone type go through Make, an automation service, into my own spreadsheet.
+        I use them only to invite you to the beta and to write to you about it. To be taken off the list, email
+        <a href="mailto:Hobwick.support@proton.me?subject=Hobwick%20beta">Hobwick.support@proton.me</a>.
+        <a href="privacy.html">Privacy policy</a>.</p>
+      </form>
+    </div>
+    <p class="msg" id="beta-done" role="status" hidden>Thank you! Watch for an email from Hobwick with the next step.</p>
+  </section>
 
   <section class="card">
     <h2>What it does</h2>
@@ -52,12 +98,6 @@
     <a href="privacy.html">Read the privacy policy</a>.</p>
   </section>
 
-  <section class="card beta">
-    <h2>Beta</h2>
-    <p>Hobwick is in a small, invite-only beta on iPhone. To ask about joining, email
-    <a href="mailto:Hobwick.support@proton.me?subject=Hobwick%20beta">Hobwick.support@proton.me</a>.</p>
-  </section>
-
   <footer>
     <a href="privacy.html">Privacy policy</a>
     <a href="terms.html">Terms of use</a>
@@ -66,5 +106,94 @@
     <span>Made in Canada by Adrian Chapman</span>
   </footer>
 </div>
+<script>
+(function () {
+  // Where sign-ups are sent: the address of the Hobwick webhook in Make.com.
+  // ADRIAN: paste it between the quotes. While it is empty, the button opens the person's email app instead,
+  // with the request ready to send to Hobwick.support.
+  var WEBHOOK_URL = "";
+  var SUPPORT = "Hobwick.support@proton.me";
+
+  var form = document.getElementById("beta-form");
+  if (!form) return;
+  var email = document.getElementById("beta-email");
+  var label = document.getElementById("beta-email-label");
+  var hint = document.getElementById("beta-email-hint");
+  var send = document.getElementById("beta-send");
+  var problem = document.getElementById("beta-problem");
+  var loadedAt = Date.now();   // forms sent within a fraction of a second of the page opening are scripts, not people
+  var sending = false;
+
+  function platform() {
+    var picked = form.querySelector("input[name=platform]:checked");
+    return picked ? picked.value : "Android";
+  }
+  function showFor(which) {
+    var android = which === "Android";
+    label.textContent = android ? "The email of the Google account on your phone" : "Your email";
+    hint.textContent = android ? "Google Play only shows the test to the account you give here."
+                               : "I'll send the TestFlight invitation to this address.";
+  }
+  Array.prototype.forEach.call(form.querySelectorAll("input[name=platform]"), function (radio) {
+    radio.addEventListener("change", function () { showFor(platform()); });
+  });
+  showFor(platform());
+
+  function done() {
+    document.getElementById("beta-ask").hidden = true;
+    document.getElementById("beta-done").hidden = false;
+  }
+  function fail(text) {
+    problem.textContent = text;
+    problem.hidden = false;
+  }
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    if (sending) return;
+    problem.hidden = true;
+    var address = email.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(address)) {
+      fail("Please enter your email address.");
+      email.focus();
+      return;
+    }
+    // The two bot checks: say thank you, send nothing.
+    if (form.elements["user_full_name"].value.trim() !== "" || Date.now() - loadedAt < 800) {
+      done();
+      return;
+    }
+    var which = platform();
+    if (!WEBHOOK_URL) {
+      var body = "Please invite me to the Hobwick beta.\n\nPhone: " + (which === "iOS" ? "iPhone" : "Android") +
+                 "\n" + (which === "iOS" ? "Email: " : "Google Play email: ") + address + "\n";
+      window.location.href = "mailto:" + SUPPORT + "?subject=" + encodeURIComponent("Hobwick beta") +
+                             "&body=" + encodeURIComponent(body);
+      fail("Your email app should have opened with the request ready to send. If it didn't, write to " + SUPPORT + ".");
+      return;
+    }
+    sending = true;
+    send.disabled = true;
+    send.textContent = "Sending...";
+    var fields = new URLSearchParams({
+      email: address,
+      platform: which,
+      source: "Hobwick Website Beta",
+      timestamp: new Date().toISOString()
+    });
+    // Sent both in the address and as an ordinary form body, so Make can read either. "no-cors" keeps the browser
+    // from asking Make's permission first; the price is that only a failed connection can be detected here.
+    fetch(WEBHOOK_URL + (WEBHOOK_URL.indexOf("?") === -1 ? "?" : "&") + fields.toString(),
+          { method: "POST", mode: "no-cors", body: fields })
+      .then(done)
+      .catch(function () {
+        sending = false;
+        send.disabled = false;
+        send.textContent = "Request an invitation";
+        fail("That didn't go through. Please check your connection and try again, or write to " + SUPPORT + ".");
+      });
+  });
+})();
+</script>
 </body>
 </html>
